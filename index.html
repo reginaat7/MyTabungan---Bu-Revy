@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTabungan - Capai Impianmu</title>
+    <style>
+        /* Gaya Tampilan Utama Menyeruaikan dengan Palet Warna di Video */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Mockup Smartphone */
+        .phone-container {
+            width: 100%;
+            max-width: 410px;
+            background: #fafbfc;
+            border-radius: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            overflow: hidden;
+            min-height: 750px;
+            position: relative;
+        }
+
+        /* Manajemen Halaman Aktif/Sembunyi */
+        .page {
+            display: none;
+            padding: 25px 20px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+        
+        /* --- GAYA HALAMAN LOGIN (Sesuai Foto) --- */
+        .login-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .login-title {
+            color: #4a90e2;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .login-form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .login-form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+            font-size: 14px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #69b3f2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .login-footer span {
+            color: #69b3f2;
+            cursor: pointer;
+        }
+        /* --- AKHIR GAYA LOGIN --- */
+
+        /* Komponen Identitas Brand (Halaman 1) */
+        .brand-section {
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 35px;
+        }
+
+        .logo-box {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 45px;
+        }
+
+        .brand-title {
+            color: #2b74b3;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .brand-tagline {
+            color: #7f8c8d;
+            font-size: 11.5px;
+            margin-top: 6px;
+        }
+        
+        /* Gaya Input Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #69b3f2;
+            background: white;
+        }
+        
+        /* Tombol Utama */
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background-color: #69b3f2;
+            color: white;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(105,179,242,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #529ee0;
+        }
+
+        .helper-text {
+            text-align: center;
+            font-size: 12px;
+            color: #718096;
+            margin-top: 15px;
+        }
+
+        .helper-text span {
+            color: #69b3f2;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Gaya Kartu Daftar Impian (Halaman 3) */
+        .dream-card {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+        }
+        .selesai-card{
+            border:2px solid #48bb78;
+            background:#f0fff4;
+        }
+
+        .dream-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background: #edf2f7;
+            object-fit: cover;
+        }
+
+        .dream-info {
+            flex: 1;
+        }
+
+        .dream-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .dream-target {
+            font-size: 11px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+
+        .progress-container {
+            background: #edf2f7;
+            border-radius: 10px;
+            height: 8px;
+            width: 100%;
+            margin-bottom: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #48bb78;
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            font-weight: bold;
+            color: #48bb78;
+            text-align: right;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-lnj { background: #ebf8ff; color: #2b6cb0; }
+        .btn-jed { background: #edf2f7; color: #4a5568; }
+        .btn-hps { background: #fff5f5; color: #c53030; margin-left: auto; }
+
+        /* Modal Achievement */
+        .modal-achievement {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-achievement.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .achievement-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 4px solid #69b3f2;
+        }
+
+        .achievement-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2b74b3;
+            margin-bottom: 5px;
+        }
+
+        .achievement-label {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 15px;
+        }
+
+        .achievement-message {
+            font-size: 14px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .achievement-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .progress-100 {
+            font-size: 12px;
+            font-weight: bold;
+            color: #48bb78;
+            margin-bottom: 10px;
+        }
+
+        .achievement-box {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .achievement-box-label {
+            color: #718096;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .achievement-box-value {
+            font-weight: bold;
+            color: #2d3748;
+            font-size: 13px;
+        }
+
+        .achievement-emoji {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .achievement-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-achievement {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-lihat {
+            background: #69b3f2;
+            color: white;
+        }
+
+        .btn-tambah {
+            background: #edf2f7;
+            color: #2b74b3;
+        }
+
+        /* Header Navigasi */
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#eaf3ff;
+            padding:12px 15px;
+            border-radius:20px;
+            margin-bottom:20px;
+        }
+
+        /* Menyembunyikan top-bar di halaman login */
+        .hide-nav {
+            display: none !important;
+        }
+
+        .top-icon{
+            width:50px;
+            height:50px;
+            background:white;
+            border:none;
+            border-radius:16px;
+            font-size:28px;
+            color:#4a67ff;
+            cursor:pointer;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .top-icon:hover{
+            transform:scale(1.05);
+        }
+
+        .menu-popup{
+            display:none;
+            position:absolute;
+            top:75px;
+            right:20px;
+            background:white;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+            overflow:hidden;
+            z-index:999;
+        }
+
+        .menu-popup button{
+            display:block;
+            width:100%;
+            border:none;
+            background:white;
+            padding:12px 20px;
+            text-align:left;
+            cursor:pointer;
+        }
+
+        .menu-popup button:hover{
+            background:#f1f5f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    
+    <div class="top-bar hide-nav" id="mainNav">
+        <button class="top-icon" onclick="kembali()">‹</button>
+        <button class="top-icon" onclick="toggleMenu()">⋯</button>
+    </div>
+
+    <div id="menuPopup" class="menu-popup">
+        <button onclick="navigasiKe('pageForm')">➕ Tambah Impian</button>
+        <button onclick="navigasiKe('pageDaftar')">📋 Daftar Impian</button>
+        <button onclick="logout()">🚪 Keluar / Logout</button>
+        <button onclick="hapusSemuaData()" style="color: red;">🗑 Hapus Semua Data</button>
+    </div>
+
+    <div id="pageLogin" class="page active">
+        <div class="login-card">
+            <h2 class="login-title">MyTabungan</h2>
+            <form onsubmit="prosesLogin(event)">
+                <div class="login-form-group">
+                    <label>Email</label>
+                    <input type="email" class="login-input" placeholder="contoh@gmail.com" required>
+                </div>
+                <div class="login-form-group">
+                    <label>Password</label>
+                    <input type="password" class="login-input" placeholder="********" required>
+                </div>
+                <button type="submit" class="btn-login">Masuk</button>
+                <div class="login-footer">
+                    Belum punya akun? <span>Daftar sekarang</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="pageForm" class="page">
+        <h3 style="color:#2b74b3; margin-bottom:20px; text-align:center; font-weight: bold;">MyTabungan</h3>
+        <form id="impianForm" onsubmit="hitungDanTabung(event)">
+            <div class="form-group">
+                <label>Barang Impian (Contoh: Beli Baju)</label>
+                <input type="text" id="namaBarang" class="form-control" placeholder="Apa Impianmu?" required>
+            </div>
+            <div class="form-group">
+                <label>Pilih E-Wallet</label>
+                <select id="eWallet" class="form-control">
+                    <option>Dana</option>
+                    <option>Gopay</option>
+                    <option>OVO</option>
+                    <option>ShopeePay</option>
+                    <option>Bank Transfer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Upload Gambar Barang</label>
+                <input type="file" id="linkGambar" class="form-control" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Harga Barang (Rp)</label>
+                <input type="number" id="hargaBarang" class="form-control" placeholder="Contoh: 500000" required>
+            </div>
+            <div class="form-group">
+                <label>Tabungan Per Hari (Rp)</label>
+                <input type="number" id="tabunganHarian" class="form-control" placeholder="Contoh: 15000" required>
+            </div>
+            <div class="form-group">
+                <label>Mulai Menabung</label>
+                <input type="date" id="tanggalMulai" class="form-control" required>
+            </div>
+            <button type="submit" class="btn-primary">Hitung &amp; Mulai Menabung</button>
+        </form>
+    </div>
+
+    <div id="pageDaftar" class="page">
+        <h3 style="color:#2d3748; margin-bottom:20px; font-weight:bold; border-bottom:2px solid #edf2f7; padding-bottom:10px;">DAFTAR BARANG IMPIAN</h3>
+        <div id="dashboardTabungan" style="background:white; padding:15px; border-radius:15px; margin-bottom:15px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+            <div style="font-size:12px;color:#718096;">Total Tabungan Terkumpul</div>
+            <div id="totalDashboard" style="font-size:24px; font-weight:bold; color:#2b74b3;">Rp0</div>
+        </div>
+        <div id="containerImpian"></div>
+        <button onclick="navigasiKe('pageForm')" class="btn-primary" style="margin-top: 15px;">+ Tambah Impian Baru</button>
+    </div>
+
+    <div id="achievementModal" class="modal-achievement">
+        <div class="modal-content">
+            <img id="achievementImg" src="" alt="Barang Impian" class="achievement-image">
+            <div class="achievement-title" id="achievementTitle">Baju</div>
+            <div class="achievement-label">Target Tercapai</div>
+            <div class="achievement-message">Selamat! Kamu berhasil mendapatkan barang impianmu</div>
+            <div class="achievement-card">
+                <div class="progress-100">100% Terkumpul • Sisa 0 Hari</div>
+                <div class="achievement-box">
+                    <div class="achievement-box-label">Total Terkumpul</div>
+                    <div class="achievement-box-value" id="totalTerkumpul">Rp150.000</div>
+                </div>
+                <div class="achievement-box">
+                    <div class="achievement-box-label">Tanggal Tercapai</div>
+                    <div class="achievement-box-value" id="tanggalTercapai">13 Mei 2026</div>
+                </div>
+                <div class="achievement-emoji">🎉</div>
+            </div>
+            <div class="achievement-buttons">
+                <button class="btn-achievement btn-lihat" onclick="tutupAchievement()">Tutup</button>
+                <button class="btn-achievement btn-tambah" onclick="tutupAchievementDanTambah()">Tambah Impian Baru</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let dataTabungan = JSON.parse(localStorage.getItem("dataTabungan")) || [];
+    
+    // --- LOGIKA LOGIN ---
+    function prosesLogin(e) {
+        e.preventDefault();
+        // Simulasi login sederhana
+        document.getElementById("pageLogin").classList.remove("active");
+        document.getElementById("mainNav").classList.remove("hide-nav");
+        
+        // Jika sudah ada data, langsung ke daftar, jika belum ke form
+        if(dataTabungan.length > 0) {
+            navigasiKe("pageDaftar");
+        } else {
+            navigasiKe("pageForm");
+        }
+    }
+
+    function logout() {
+        document.getElementById("mainNav").classList.add("hide-nav");
+        navigasiKe("pageLogin");
+        document.getElementById("menuPopup").style.display = "none";
+    }
+
+    // --- KODE ASLI ANDA ---
+    function simpanData() {
+        localStorage.setItem("dataTabungan", JSON.stringify(dataTabungan));
+    }
+
+    function navigasiKe(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    function hitungDanTabung(e){
+        e.preventDefault();
+        const nama = document.getElementById("namaBarang").value;
+        const eWallet = document.getElementById("eWallet").value;
+        const harga = parseFloat(document.getElementById("hargaBarang").value);
+        const harian = parseFloat(document.getElementById("tabunganHarian").value);
+        const tglMulaiInput = document.getElementById("tanggalMulai").value;
+        const fileInput = document.getElementById("linkGambar");
+
+        if(harga <= 0 || harian <= 0){
+            alert("Harga dan tabungan harian harus valid!");
+            return;
+        }
+
+        const totalHari = Math.ceil(harga / harian);
+        const tglMulai = new Date(tglMulaiInput);
+        const tglTarget = new Date(tglMulai);
+        tglTarget.setDate(tglTarget.getDate() + totalHari);
+
+        const opsiTanggal = { day:"numeric", month:"long", year:"numeric" };
+        const formatTanggalTarget = tglTarget.toLocaleDateString("id-ID", opsiTanggal);
+
+        function simpanImpian(gambar){
+            dataTabungan.push({
+                nama:nama, wallet:eWallet, gambar:gambar, targetTanggal:formatTanggalTarget,
+                sisaHari:totalHari, progres:0, terkumpul:0, harga:harga, harian:harian, status:"aktif"
+            });
+            simpanData();
+            renderDaftarImpian();
+            updateDashboard();
+            navigasiKe("pageDaftar");
+            document.getElementById("impianForm").reset();
+        }
+
+        if(fileInput.files[0]){
+            const reader = new FileReader();
+            reader.onload = function(event){ simpanImpian(event.target.result); };
+            reader.readAsDataURL(fileInput.files[0]);
+        } else {
+            simpanImpian("https://via.placeholder.com/150?text=No+Image");
+        }
+    }
+
+    function renderDaftarImpian() {
+        const container = document.getElementById('containerImpian');
+        container.innerHTML = ''; 
+
+        if(dataTabungan.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:#a0aec0; margin-top:30px; font-size:13px;">Belum ada target impian dibuat.</p>`;
+            return;
+        }
+
+        dataTabungan.forEach((item, index) => {
+            container.innerHTML += `
+               <div class="dream-card ${item.status === 'selesai' ? 'selesai-card' : ''}">
+                    <img src="${item.gambar}" class="dream-img" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/150?text=Gambar+Rusak'">
+                    <div class="dream-info">
+                        <div class="dream-name">${item.nama}</div>
+                        <div style="font-size:11px;color:#718096;margin-bottom:4px;">💳 ${item.wallet}</div>
+                        <div class="dream-target">Target: ${item.targetTanggal}</div>
+                        <div style="font-size:11px; color:#2b74b3; margin-bottom:6px;">
+                            Rp${item.terkumpul.toLocaleString('id-ID')} / Rp${item.harga.toLocaleString('id-ID')}
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${item.progres}%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11px; margin-top: 6px;">
+                            <span style="font-weight: bold; color: #48bb78;">${item.progres}% Tercapai</span>
+                            ${item.status === "selesai" ? '<span style="color:#48bb78;font-weight:bold;">Target Tercapai 🎉</span>' : `<span style="color:#e53e3e;font-weight:bold;">Sisa ${item.sisaHari} Hari</span>`}
+                        </div>
+                        <div class="card-actions" style="gap: 8px; margin-top: 10px;">
+                            ${item.status === "selesai" ? `<button class="btn-sm btn-lnj" onclick="tampilkanAchievement(${index})">Lihat</button>` : 
+                              item.status === "jeda" ? `<button class="btn-sm btn-lnj" onclick="lanjutkanTarget(${index})">Aktifkan</button>` : 
+                              `<button class="btn-sm btn-lnj" onclick="selesaikanTarget(${index})">Lanjut</button>`}
+                            ${item.status === "aktif" ? `<button class="btn-sm btn-jed" onclick="jedaTarget(${index})">Jeda</button>` : ''}
+                            <button class="btn-sm btn-hps" onclick="hapusImpian(${index})">Hapus</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function hapusImpian(index) {
+        if(confirm("Apakah Anda yakin ingin menghapus impian ini?")) {
+            dataTabungan.splice(index, 1);
+            simpanData();
+            renderDaftarImpian();
+            updateDashboard();
+        }
+    }
+
+    function jedaTarget(index) {
+        dataTabungan[index].status = "jeda";
+        simpanData();
+        renderDaftarImpian();
+        updateDashboard();
+    }
+    
+    function lanjutkanTarget(index) {
+        dataTabungan[index].status = "aktif";
+        simpanData();
+        renderDaftarImpian();
+        updateDashboard();
+    }
+    
+    function selesaikanTarget(index) {
+        if(dataTabungan[index].status === "selesai" || dataTabungan[index].status === "jeda") return;
+        
+        dataTabungan[index].terkumpul = Math.min(dataTabungan[index].terkumpul + dataTabungan[index].harian, dataTabungan[index].harga);
+        dataTabungan[index].progres = Math.round((dataTabungan[index].terkumpul / dataTabungan[index].harga) * 100);
+        dataTabungan[index].sisaHari = Math.max(0, dataTabungan[index].sisaHari - 1);
+
+        if(dataTabungan[index].progres >= 100) {
+            dataTabungan[index].status = "selesai";
+            dataTabungan[index].tanggalSelesai = new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+        }
+
+        simpanData();
+        renderDaftarImpian();
+        updateDashboard();
+
+        if(dataTabungan[index].progres === 100) tampilkanAchievement(index);
+    }
+
+    function updateDashboard() {
+        let total = 0;
+        dataTabungan.forEach(item => total += item.terkumpul || 0);
+        document.getElementById("totalDashboard").textContent = "Rp" + total.toLocaleString("id-ID");
+    }
+
+    function tampilkanAchievement(index) {
+        const item = dataTabungan[index];
+        document.getElementById('achievementImg').src = item.gambar;
+        document.getElementById('achievementTitle').textContent = item.nama;
+        document.getElementById('totalTerkumpul').textContent = "Rp" + item.terkumpul.toLocaleString('id-ID');
+        document.getElementById('tanggalTercapai').textContent = item.tanggalSelesai;
+        document.getElementById('achievementModal').classList.add('active');
+    }
+
+    function tutupAchievement() { document.getElementById('achievementModal').classList.remove('active'); }
+    function tutupAchievementDanTambah() { tutupAchievement(); navigasiKe('pageForm'); }
+    
+    function kembali(){
+        if(document.getElementById("pageDaftar").classList.contains("active")) navigasiKe("pageForm");
+        else logout();
+    }
+
+    function toggleMenu(){
+        const menu = document.getElementById("menuPopup");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function hapusSemuaData(){
+        if(confirm("Hapus semua data?")){
+            dataTabungan = [];
+            localStorage.removeItem("dataTabungan");
+            renderDaftarImpian();
+            updateDashboard();
+            toggleMenu();
+        }
+    }
+
+    window.onclick = function(event){
+        if(!event.target.matches('.top-icon')){
+            document.getElementById("menuPopup").style.display = "none";
+        }
+    }
+
+    // Inisialisasi awal
+    renderDaftarImpian();
+    updateDashboard();
+</script>
+</body>
+</html>
